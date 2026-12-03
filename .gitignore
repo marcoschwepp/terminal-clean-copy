@@ -1,0 +1,11 @@
+.gradle/
+.intellijPlatform/
+build/
+.idea/
+*.iml
+.kotlin/
+.DS_Store
+
+# Signing material - never commit
+*.pem
+*.crt

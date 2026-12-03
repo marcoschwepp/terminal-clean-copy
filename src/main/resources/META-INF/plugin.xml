@@ -1,0 +1,27 @@
+<idea-plugin>
+    <id>dev.schweppe.terminal-clean-copy</id>
+    <name>Terminal Clean Copy</name>
+    <vendor url="https://github.com/marcoschwepp">marcoschwepp</vendor>
+    <description><![CDATA[
+        Cleans text copied from the built-in terminal, made for Claude Code and other terminal UIs:
+        removes the trailing whitespace that fills every line up to the window width, the answer markers
+        (⏺, ⎿), panel borders and shared indentation. Optionally joins wrapped lines into paragraphs.
+        Settings → Tools → Terminal Clean Copy.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <postStartupActivity implementation="dev.schweppe.terminalcleancopy.CleanCopyStartup"/>
+        <applicationConfigurable parentId="tools" id="dev.schweppe.terminalcleancopy"
+                                 displayName="Terminal Clean Copy"
+                                 instance="dev.schweppe.terminalcleancopy.CleanCopyConfigurable"/>
+    </extensions>
+
+    <actions>
+        <action id="TerminalCleanCopy.CleanClipboard" class="dev.schweppe.terminalcleancopy.CleanClipboardAction"
+                text="Clean Clipboard Text" description="Removes trailing whitespace, terminal markers and indentation from the clipboard text">
+            <add-to-group group-id="EditMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>

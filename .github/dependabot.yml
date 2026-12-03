@@ -1,0 +1,19 @@
+version: 2
+updates:
+  # Kotlin, IntelliJ Platform Gradle Plugin, toolchain resolver, test libraries.
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      gradle:
+        patterns: ["*"]
+
+  # Action versions in .github/workflows.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

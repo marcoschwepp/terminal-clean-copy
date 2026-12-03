@@ -13,14 +13,18 @@ Fallback: **Edit → Clean Clipboard Text** cleans whatever is on the clipboard 
 
 Supports PhpStorm and the other IntelliJ-based IDEs from 2025.3 (build 253) on.
 
+## Installation
+
+**Settings → Plugins → Marketplace**, search for *Terminal Clean Copy* and install it. Restart the IDE afterwards -
+without a restart the automatic cleaning only starts with the next project that is opened.
+
 ## How it works
 
 The plugin listens to the IDE clipboard (`CopyPasteManager`). When something is copied while the focus is in the
 Terminal tool window, it replaces the clipboard content with the cleaned text. In 2025.3 and 2026.3 the terminal's
 copy, copy-block and copy-on-selection all go through that clipboard, so no terminal engine API is needed.
-After installing the plugin without a restart, the automatic cleaning starts with the next project that is opened.
 
-## Build and run
+## Development
 
 Needs a JDK 17+ to run Gradle (the JBR bundled with the IDE works). The JDK 21 toolchain for compiling is downloaded
 automatically when none is installed.
@@ -33,32 +37,8 @@ automatically when none is installed.
 ./gradlew verifyPlugin  # JetBrains Plugin Verifier against the versions in verifyIdeVersions
 ```
 
-Install the zip via **Settings → Plugins → ⚙ → Install Plugin from Disk…**.
+Install a locally built zip via **Settings → Plugins → ⚙ → Install Plugin from Disk…**.
 
-## Publishing to the JetBrains Marketplace
+## License
 
-### Once
-
-1. Sign in at [plugins.jetbrains.com](https://plugins.jetbrains.com) with your JetBrains account and accept the
-   developer agreement.
-2. Upload the first version by hand: **Upload plugin** → `build/distributions/terminal-clean-copy-<version>.zip`,
-   license MIT. JetBrains reviews every new plugin and version (usually a few working days).
-3. Create a signing key and certificate (keep `private.pem` and the password out of the repo):
-   ```bash
-   openssl genpkey -aes-256-cbc -algorithm RSA -out private_encrypted.pem -pkeyopt rsa_keygen_bits:4096
-   openssl rsa -in private_encrypted.pem -out private.pem
-   openssl req -key private.pem -new -x509 -days 3650 -out chain.crt
-   ```
-4. Create a Marketplace token: profile → **My Tokens**.
-5. For the release workflow, add the repository secrets `CERTIFICATE_CHAIN` (content of `chain.crt`),
-   `PRIVATE_KEY` (content of `private.pem`), `PRIVATE_KEY_PASSWORD` and `PUBLISH_TOKEN`.
-
-### Each release
-
-1. Raise `pluginVersion` in `gradle.properties` and add a `## [<version>]` section to `CHANGELOG.md` - its bullet
-   list becomes the change notes on the Marketplace.
-2. Push a tag `v<version>`: the release workflow tests, verifies, signs and publishes the plugin and attaches the zip
-   to a GitHub release. Locally the same works with the secrets as environment variables:
-   ```bash
-   ./gradlew verifyPlugin signPlugin publishPlugin
-   ```
+[MIT](LICENSE)

@@ -5,7 +5,8 @@
     <description><![CDATA[
         Cleans text copied from the built-in terminal, made for Claude Code and other terminal UIs:
         removes the trailing whitespace that fills every line up to the window width, the answer markers
-        (⏺, ⎿), panel borders and shared indentation. Optionally joins wrapped lines into paragraphs.
+        (⏺, ⎿), panel borders and shared indentation, and turns tables drawn with box characters into
+        Markdown tables. Optionally joins wrapped lines into paragraphs.
         Settings → Tools → Terminal Clean Copy.
     ]]></description>
 

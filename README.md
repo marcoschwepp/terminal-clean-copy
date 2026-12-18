@@ -5,6 +5,8 @@ whose output pads every line with spaces up to the window width.
 
 - removes trailing whitespace (the padding)
 - removes Claude Code markers (`⏺`, `⎿`) and panel borders (`│ … │`)
+- turns tables drawn with box characters (`┌─┬─┐`) into Markdown tables and joins their wrapped cells; Teams,
+  Outlook, Word and other rich text editors paste them as real tables
 - removes the indentation all lines share
 - optional, experimental: joins wrapped lines back into paragraphs
 
@@ -23,6 +25,13 @@ without a restart the automatic cleaning only starts with the next project that 
 The plugin listens to the IDE clipboard (`CopyPasteManager`). When something is copied while the focus is in the
 Terminal tool window, it replaces the clipboard content with the cleaned text. In 2025.3 and 2026.3 the terminal's
 copy, copy-block and copy-on-selection all go through that clipboard, so no terminal engine API is needed.
+
+Claude Code in fullscreen mode (`"tui": "fullscreen"`) selects and copies on its own, past the IDE. On macOS the
+plugin therefore also watches the change counter of the system pasteboard and cleans text that lands there while the
+focus is in the terminal. On other systems use **Edit → Clean Clipboard Text** for such copies.
+
+A copy with a table carries two versions: the Markdown text, and HTML with a real table for programs that paste
+rich text.
 
 ## Development
 

@@ -14,6 +14,12 @@ class CleanCopyConfigurable : BoundConfigurable("Terminal Clean Copy") {
         indent {
             row { checkBox("Remove trailing whitespace").bindSelected(state::trimTrailingWhitespace) }
             row { checkBox("Remove Claude Code markers (⏺, ⎿) and panel borders").bindSelected(state::stripMarkers) }
+            row { checkBox("Convert tables to Markdown tables").bindSelected(state::convertTables) }
+            row {
+                checkBox("Paste tables as real tables in Teams, Outlook, Word and other rich text editors")
+                    .bindSelected(state::tablesAsHtml)
+                    .comment("Puts an HTML version on the clipboard next to the Markdown text.")
+            }
             row { checkBox("Remove shared indentation").bindSelected(state::dedent) }
             row { checkBox("Join wrapped lines into paragraphs (experimental)").bindSelected(state::unwrap) }
         }

@@ -16,6 +16,8 @@ class CleanCopySettings : SimplePersistentStateComponent<CleanCopySettings.Setti
         var stripMarkers by property(true)
         var dedent by property(true)
         var unwrap by property(false)
+        var convertTables by property(true)
+        var tablesAsHtml by property(true)
     }
 
     fun options() = TextCleaner.Options(
@@ -23,6 +25,7 @@ class CleanCopySettings : SimplePersistentStateComponent<CleanCopySettings.Setti
         stripMarkers = state.stripMarkers,
         dedent = state.dedent,
         unwrap = state.unwrap,
+        convertTables = state.convertTables,
     )
 
     companion object {
